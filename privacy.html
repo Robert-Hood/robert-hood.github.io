@@ -14,7 +14,7 @@
 </head>
 <body>
 <h1>Privacy policy</h1>
-<p class="muted">subs-mvp · Last updated 18 November 2026</p>
+<p class="muted">subs-mvp · Last updated 29 November 2026</p>
 
 <p>subs-mvp is an early, private tool that finds subscriptions and recurring bills in a Gmail
 inbox. It is used by its developer and a few invited people. This page says what it reads, what
@@ -36,14 +36,23 @@ then reads the text of those bills to pull out the merchant, amount and dates. W
 your data for advertising, we do not sell it, and we do not use it to train AI models.</p>
 
 <h2>Where it is kept and who can see it</h2>
-<p>Your email data and your list are stored on the developer's own computer. Nobody else can
+<p>Your email data (sender, subject, date and the text of likely bills) is stored only on the
+developer's own computer.</p>
+<p>The developer's own list (not yet anyone else's) is also kept online, so it can be opened away
+from that computer: in a database run by Neon, on Amazon Web Services in Singapore, and shown by a
+web app run by Vercel, with servers in Singapore. That online copy holds the list itself (names,
+amounts, dates, a one-line note of the evidence for each item and the ID of the Gmail message it came from)
+and the answers and notes typed into the app. It never holds email text. The online app is
+locked: only the developer can sign in to it.</p>
+<p>Invited people's lists are not online; they stay on the developer's computer. Nobody else can
 see your list. The developer can technically read the stored data, and looks at it only to fix a
 problem you report.</p>
 <p>Forwarded emails that were addressed to someone else are skipped.</p>
 
 <h2>Sharing</h2>
 <p>We share your data with no one, except sending email text to the AI model as described
-above.</p>
+above, and the two hosting providers named above (Neon and Vercel), which store and serve the
+developer's own list on the developer's behalf.</p>
 
 <h2>Removing your data</h2>
 <ul>
