@@ -14,7 +14,7 @@
 </head>
 <body>
 <h1>Privacy policy</h1>
-<p class="muted">subs-mvp · Last updated 29 November 2026</p>
+<p class="muted">subs-mvp · Last updated 1 December 2026</p>
 
 <p>subs-mvp is an early, private tool that finds subscriptions and recurring bills in a Gmail
 inbox. It is used by its developer and a few invited people. This page says what it reads, what
@@ -36,23 +36,33 @@ then reads the text of those bills to pull out the merchant, amount and dates. W
 your data for advertising, we do not sell it, and we do not use it to train AI models.</p>
 
 <h2>Where it is kept and who can see it</h2>
-<p>Your email data (sender, subject, date and the text of likely bills) is stored only on the
-developer's own computer.</p>
-<p>The developer's own list (not yet anyone else's) is also kept online, so it can be opened away
-from that computer: in a database run by Neon, on Amazon Web Services in Singapore, and shown by a
-web app run by Vercel, with servers in Singapore. That online copy holds the list itself (names,
-amounts, dates, a one-line note of the evidence for each item and the ID of the Gmail message it came from)
-and the answers and notes typed into the app. It never holds email text. The online app is
-locked: only the developer can sign in to it.</p>
-<p>Invited people's lists are not online; they stay on the developer's computer. Nobody else can
-see your list. The developer can technically read the stored data, and looks at it only to fix a
-problem you report.</p>
+<p>Your email data (sender, subject, date and the text of likely bills) is kept in one file per
+person, on the developer's own computer. Email text older than 18 months is deleted from it each
+time the list is refreshed.</p>
+<p>The developer's own data (not yet anyone else's) is also kept online, so the list can be opened
+and refreshed without that computer:</p>
+<ul>
+  <li>The list itself (names, amounts, dates, a one-line note of the evidence for each item and
+  the ID of the Gmail message it came from) and the answers and notes typed into the app are kept
+  in a database run by Neon, on Amazon Web Services in Singapore, and shown by a web app run by
+  Vercel, with servers in Singapore. This database never holds email text.</li>
+  <li>The email data file is kept encrypted in private file storage run by Vercel, in Singapore.
+  It can only be opened with a key that Vercel does not hold.</li>
+  <li>The read-only Gmail sign-in that lets the app check for new emails is kept encrypted in the
+  Neon database.</li>
+  <li>A refresh runs on a temporary computer run by GitHub (GitHub Actions). It opens the file,
+  reads only the new emails, updates the list, saves the file encrypted again, and is wiped when it
+  ends. GitHub chooses where that computer is, which may be outside Singapore.</li>
+</ul>
+<p>The online app is locked: only the developer can sign in to it. Invited people's lists are not
+online; they stay on the developer's computer. Nobody else can see your list. The developer can
+technically read the stored data, and looks at it only to fix a problem you report.</p>
 <p>Forwarded emails that were addressed to someone else are skipped.</p>
 
 <h2>Sharing</h2>
 <p>We share your data with no one, except sending email text to the AI model as described
-above, and the two hosting providers named above (Neon and Vercel), which store and serve the
-developer's own list on the developer's behalf.</p>
+above, and the three hosting providers named above (Neon, Vercel and GitHub), which store and
+process the developer's own data on the developer's behalf.</p>
 
 <h2>Removing your data</h2>
 <ul>
